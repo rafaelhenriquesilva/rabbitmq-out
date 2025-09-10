@@ -1,0 +1,35 @@
+Como testar a POC (passo a passo)
+
+docker-compose up -d (sobe RabbitMQ e MinIO)
+
+Abra MinIO console http://localhost:9001 e crie o bucket fallback-messages.
+
+Na pasta do projeto Node:
+
+npm install
+# ajustar .env se necessário
+npm run producer
+
+
+Parar o RabbitMQ para simular queda:
+
+docker-compose stop rabbitmq
+
+
+Observe: o producer deve começar a salvar objetos no MinIO (veja logs do producer).
+
+Verifique no MinIO console que os objetos estão aparecendo no bucket.
+
+Suba o RabbitMQ:
+
+docker-compose start rabbitmq
+
+
+Rode o consumer:
+
+npm run consumer
+
+
+O consumer deve ler os objetos do bucket, reenviar para a fila e deletar os objetos no S3.
+
+Verifique RabbitMQ Management UI http://localhost:15672 (queue work-queue) para ver mensagens entregues.

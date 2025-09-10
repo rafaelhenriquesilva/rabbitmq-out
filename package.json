@@ -1,0 +1,21 @@
+{
+  "name": "rabbitmq-out",
+  "version": "1.0.0",
+  "main": "producer.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "producer": "node producer.js",
+    "s3:consumer": "node s3-consumer.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.884.0",
+    "amqplib": "^0.10.9",
+    "dotenv": "^17.2.2",
+    "uuid": "^13.0.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
